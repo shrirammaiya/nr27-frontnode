@@ -1,0 +1,17 @@
+23:02:52 **** Incremental Build of configuration Debug for project vcu_dummy ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32L431xx -c -I../Core/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc -I../Drivers/STM32L4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32L4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "vcu_dummy.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/catlikesburger/NITKRacing/FrontNode27/frontNodeFirmware/vcu_dummy/STM32L431RCTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="vcu_dummy.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: vcu_dummy.elf
+ 
+arm-none-eabi-size  vcu_dummy.elf 
+arm-none-eabi-objdump -h -S vcu_dummy.elf  > "vcu_dummy.list"
+   text	   data	    bss	    dec	    hex	filename
+  18448	     12	   1860	  20320	   4f60	vcu_dummy.elf
+Finished building: default.size.stdout
+ 
+Finished building: vcu_dummy.list
+ 
+
+23:02:52 Build Finished. 0 errors, 0 warnings. (took 278ms)
+

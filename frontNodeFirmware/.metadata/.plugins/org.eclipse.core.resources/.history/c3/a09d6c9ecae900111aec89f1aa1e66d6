@@ -1,0 +1,5 @@
+#include "throttle_funct.h"
+
+uint16_t Process_Throttle_Ramp(uint16_t target_throttle){
+	if (target_throttle <= )
+}

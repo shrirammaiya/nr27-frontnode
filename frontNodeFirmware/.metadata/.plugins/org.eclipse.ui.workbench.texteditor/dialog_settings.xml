@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="java.lang.Class">
+		<item key="selection" value=""/>
+		<item key="replaceBarOpen" value="true"/>
+		<list key="findhistory">
+			<item value="throttle_out"/>
+			<item value="i2c"/>
+			<item value="private`"/>
+			<item value="private"/>
+			<item value="pfp`"/>
+			<item value="pfp"/>
+			<item value="adc_val"/>
+			<item value="adc"/>
+			<item value=""/>
+		</list>
+		<list key="replacehistory">
+			<item value="current_throttle_out"/>
+		</list>
+	</section>
+</section>
