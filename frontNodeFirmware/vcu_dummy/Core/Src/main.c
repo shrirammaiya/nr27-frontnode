@@ -139,10 +139,11 @@ int main(void)
       }
   }
 
+  uint32_t buf = 0;
   HAL_DAC_Start(&hdac1, DAC_CHANNEL_2);
   HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED);
-//  HAL_ADC_Start_DMA(&hadc1, (uint32_t*)&apps1_dac_in, 1);
-  HAL_ADC_Start(&hadc1);
+  HAL_ADC_Start_DMA(&hadc1, (uint32_t*)&buf, 1);
+//  HAL_ADC_Start(&hadc1);
   uint16_t target = 0;
   uint8_t dac_buf[2];
 
@@ -152,8 +153,6 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-
-
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -163,12 +162,10 @@ int main(void)
 //		target = 0;
 //	}
 //
-//
 
-
-	if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
-		apps1_dac_in = HAL_ADC_GetValue(&hadc1);
-
+//	if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
+//		apps1_dac_in = HAL_ADC_GetValue(&hadc1);
+apps1_dac_in = buf;
 //	if(apps1_dac_in < 200)
 //		target = 200;
 //	else
@@ -189,8 +186,6 @@ int main(void)
 
 	HAL_I2C_Master_Transmit(&hi2c1, (uint16_t)(detected_dac_addr << 1), dac_buf, 2, 5);
 	HAL_Delay(10);
-
-
   }
   /* USER CODE END 3 */
 }
