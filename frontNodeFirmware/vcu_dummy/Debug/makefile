@@ -60,8 +60,8 @@ all: main-build
 main-build: vcu_dummy.elf secondary-outputs
 
 # Tool invocations
-vcu_dummy.elf vcu_dummy.map: $(OBJS) $(USER_OBJS) /home/catlikesburger/NITKRacing/FrontNode27/frontNodeFirmware/vcu_dummy/STM32L431RCTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "vcu_dummy.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"/home/catlikesburger/NITKRacing/FrontNode27/frontNodeFirmware/vcu_dummy/STM32L431RCTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="vcu_dummy.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+vcu_dummy.elf vcu_dummy.map: $(OBJS) $(USER_OBJS) C:\Shriram\College\NITKRacing\frontnode\nr27-frontnode\frontNodeFirmware\vcu_dummy\STM32L431RCTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "vcu_dummy.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Shriram\College\NITKRacing\frontnode\nr27-frontnode\frontNodeFirmware\vcu_dummy\STM32L431RCTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="vcu_dummy.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
