@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<session version="1.0">&#x0A;<refactoring comment="Delete resource &apos;vcu_dummy/Core/Inc/throttle_funct.h&apos;" deleteContents="false" description="Delete resource &apos;vcu_dummy/Core/Inc/throttle_funct.h&apos;" element1="/vcu_dummy/Core/Inc/throttle_funct.h" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1795719183053"/>&#x0A;<refactoring comment="Delete resource &apos;vcu_dummy/Core/Src/throttle_funct.c&apos;" deleteContents="false" description="Delete resource &apos;vcu_dummy/Core/Src/throttle_funct.c&apos;" element1="/vcu_dummy/Core/Src/throttle_funct.c" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1795719187581"/>
-</session>
