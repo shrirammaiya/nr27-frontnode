@@ -1,0 +1,10 @@
+15:24:37 **** Incremental Build of configuration Debug for project vcu_dummy ****
+make -j16 all 
+arm-none-eabi-size  vcu_dummy.elf 
+   text	   data	    bss	    dec	    hex	filename
+  18848	     12	   1860	  20720	   50f0	vcu_dummy.elf
+Finished building: default.size.stdout
+ 
+
+15:24:38 Build Finished. 0 errors, 0 warnings. (took 252ms)
+

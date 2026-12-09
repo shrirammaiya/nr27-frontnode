@@ -77,6 +77,8 @@ typedef struct {
 ADC_HandleTypeDef hadc1;
 DMA_HandleTypeDef hdma_adc1;
 
+DAC_HandleTypeDef hdac1;
+
 I2C_HandleTypeDef hi2c1;
 I2C_HandleTypeDef hi2c2;
 
@@ -105,6 +107,7 @@ static void MX_I2C1_Init(void);
 static void MX_TIM6_Init(void);
 static void MX_TIM2_Init(void);
 static void MX_I2C2_Init(void);
+static void MX_DAC1_Init(void);
 /* USER CODE BEGIN PFP */
 
 void Read_All_Inputs(VehicleInputs_t *sys);
@@ -113,6 +116,7 @@ void Reset_Throttle_Ramp(void);
 void Set_Buzzer(uint8_t state);
 void DAC_Send_I2C(uint16_t val_12bit);
 void Set_Relay(uint8_t relay_state);
+void DAC_Send_Brake(uint32_t brake_val);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -155,13 +159,17 @@ int main(void)
   MX_TIM6_Init();
   MX_TIM2_Init();
   MX_I2C2_Init();
+  MX_DAC1_Init();
   /* USER CODE BEGIN 2 */
   HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED);
   HAL_ADC_Start_DMA(&hadc1, (uint32_t*)adc_dma_buf, 3);
+  HAL_DAC_Start(&hdac1, DAC_CHANNEL_1);
+
 
   Set_Buzzer(0);
   DAC_Send_I2C(0);
   Set_Relay(0);
+  DAC_Send_Brake(0);
 
   VehicleInputs_t sys = {0};
   uint32_t r2d_start_tick = 0;
@@ -297,6 +305,7 @@ int main(void)
 	  	  Set_Relay(relay_state);
 	  	  Set_Buzzer(buzzer_cmd);
 		  DAC_Send_I2C(throttle_cmd);
+		  DAC_Send_Brake(sys.brake_raw);
 
     /* USER CODE END WHILE */
 
@@ -408,6 +417,49 @@ static void MX_ADC1_Init(void)
   /* USER CODE BEGIN ADC1_Init 2 */
 
   /* USER CODE END ADC1_Init 2 */
+
+}
+
+/**
+  * @brief DAC1 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_DAC1_Init(void)
+{
+
+  /* USER CODE BEGIN DAC1_Init 0 */
+
+  /* USER CODE END DAC1_Init 0 */
+
+  DAC_ChannelConfTypeDef sConfig = {0};
+
+  /* USER CODE BEGIN DAC1_Init 1 */
+
+  /* USER CODE END DAC1_Init 1 */
+
+  /** DAC Initialization
+  */
+  hdac1.Instance = DAC1;
+  if (HAL_DAC_Init(&hdac1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** DAC channel OUT1 config
+  */
+  sConfig.DAC_SampleAndHold = DAC_SAMPLEANDHOLD_DISABLE;
+  sConfig.DAC_Trigger = DAC_TRIGGER_NONE;
+  sConfig.DAC_OutputBuffer = DAC_OUTPUTBUFFER_DISABLE;
+  sConfig.DAC_ConnectOnChipPeripheral = DAC_CHIPCONNECT_DISABLE;
+  sConfig.DAC_UserTrimming = DAC_TRIMMING_FACTORY;
+  if (HAL_DAC_ConfigChannel(&hdac1, &sConfig, DAC_CHANNEL_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN DAC1_Init 2 */
+
+  /* USER CODE END DAC1_Init 2 */
 
 }
 
@@ -787,6 +839,18 @@ void DAC_Send_I2C(uint16_t val_12bit) {
 
 void Set_Relay(uint8_t state){
 	HAL_GPIO_WritePin(G_OC7_SHT_GPIO_Port, G_OC7_SHT_Pin, state);
+}
+
+void DAC_Send_Brake(uint32_t brake_val){
+
+	uint32_t final_brake_val;
+
+	if(brake_val < 10) final_brake_val = 0;
+	else if(brake_val > 4095) final_brake_val = 4096;
+	else final_brake_val = brake_val;
+
+	HAL_DAC_SetValue(&hdac1, DAC1_CHANNEL_1, DAC_ALIGN_12B_R, final_brake_val);
+
 }
 
 /* USER CODE END 4 */
